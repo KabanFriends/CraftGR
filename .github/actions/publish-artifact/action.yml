@@ -39,6 +39,16 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Read target Minecraft version
+      id: game_version
+      shell: bash
+      env:
+        PROPERTIES: versions/${{ inputs.minecraft_version }}/gradle.properties
+      run: |
+        value="$(sed -nE 's/^[[:space:]]*deps\.minecraft[[:space:]]*=[[:space:]]*([^[:space:]#]+).*/\1/p' "$PROPERTIES")"
+        test -n "$value"
+        printf 'value=%s\n' "$value" >> "$GITHUB_OUTPUT"
+
     - name: Publish mod artifact
       if: ${{ inputs.publish_modrinth == 'true' || inputs.publish_curseforge == 'true' }}
       uses: Kira-NT/mc-publish@v3
@@ -58,7 +68,7 @@ runs:
         loaders: ${{ inputs.loaders }}
         environment: client
         game-version-filter: any
-        game-versions: ${{ inputs.minecraft_version }}
+        game-versions: ${{ steps.game_version.outputs.value }}
         dependencies: yacl
 
     - name: Upload artifact to GitHub release
