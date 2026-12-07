@@ -29,9 +29,9 @@ public class FabricPlatformAdapter implements PlatformAdapter {
 
     @Override
     public boolean isInModMenu() {
-        //? if > 1.21.11 {
+        //? if >= 26.3
         Screen screen = minecraft.gui.screen();
-        //? } else
+        //? else
         //Screen screen = minecraft.screen;
 
         if (isModLoaded("modmenu")) {

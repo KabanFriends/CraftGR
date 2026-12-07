@@ -31,7 +31,7 @@ public class MixinSoundEngine {
         craftgr$firstLoad = false;
     }
 
-    //? if > 1.21.1 {
+    //? if >= 1.21.11 {
     @Inject(method = "refreshCategoryVolume", at = @At("HEAD"))
     private void craftgr$updateRadioVolume(SoundSource source, CallbackInfo ci) {
     //? } else {

@@ -1,8 +1,8 @@
 package sh.kaban.craftgr.song;
 
-//? if > 1.21.1 {
+//? if >= 1.21.11
 import net.minecraft.util.Util;
-//? } else
+//? else
 //import net.minecraft.Util;
 
 public class Song {

@@ -24,9 +24,9 @@ public class NeoForgeGameEvents {
         MouseHandler mouseHandler = Minecraft.getInstance().mouseHandler;
         Window window = Minecraft.getInstance().getWindow();
 
-        //? if > 1.21.11 {
+        //? if >= 26.3
         Screen screen = Minecraft.getInstance().gui.screen();
-        //? } else
+        //? else
         //Screen screen = Minecraft.getInstance().screen;
 
         if (screen == null) {

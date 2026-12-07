@@ -3,9 +3,9 @@ package sh.kaban.craftgr.neoforge;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.neoforged.fml.ModList;
-//? if > 1.21.11 {
+//? if >= 26.3
 import net.neoforged.neoforge.client.gui.modlist.ModListScreen;
-//? } else
+//? else
 //import net.neoforged.neoforge.client.gui.ModListScreen;
 import sh.kaban.craftgr.generated.ModConstants;
 import sh.kaban.craftgr.platform.PlatformAdapter;
@@ -25,9 +25,9 @@ public class NeoForgePlatformAdapter implements PlatformAdapter {
 
     @Override
     public boolean isInModMenu() {
-        //? if > 1.21.11 {
+        //? if >= 26.3
         Screen screen = Minecraft.getInstance().gui.screen();
-        //? } else
+        //? else
         //Screen screen = Minecraft.getInstance().screen;
 
         return screen instanceof ModListScreen;

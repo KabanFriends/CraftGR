@@ -1,8 +1,8 @@
 package sh.kaban.craftgr.rendering.overlay;
 
-//? if > 1.21.11 {
+//? if >= 26.3
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-//? } else
+//? else
 //import net.minecraft.client.gui.GuiGraphics;
 
 public abstract class Overlay {
@@ -21,9 +21,9 @@ public abstract class Overlay {
         this.active = active;
     }
 
-    //? if > 1.21.11 {
+    //? if >= 26.3
     public abstract void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY);
-    //? } else
+    //? else
     //public abstract void render(GuiGraphics graphics, int mouseX, int mouseY);
 
     public abstract boolean mouseClick(int mouseX, int mouseY);

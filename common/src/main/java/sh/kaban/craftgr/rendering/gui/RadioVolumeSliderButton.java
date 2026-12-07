@@ -27,7 +27,7 @@ public class RadioVolumeSliderButton extends AbstractSliderButton {
     protected void applyValue() {
         CraftGR.getInstance().getRadio().setVolume(value);
 
-        int volume = (int) Mth.lerp(Mth.clamp(this.value, 0.0, 1.0), 0, 100);
+        int volume = (int) Mth.lerp(Math.clamp(this.value, 0.0, 1.0), 0, 100);
         ModConfig.set("volume", volume);
     }
 

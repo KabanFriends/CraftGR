@@ -2,14 +2,14 @@ package sh.kaban.craftgr.rendering.element;
 
 import sh.kaban.craftgr.config.ModConfig;
 import net.minecraft.client.Minecraft;
-//? if > 1.21.11 {
+//? if >= 26.3
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-//? } else
+//? else
 //import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-//? if > 1.21.1 {
+//? if >= 1.21.11
 import net.minecraft.util.Util;
-//? } else
+//? else
 //import net.minecraft.Util;
 
 import java.awt.*;
@@ -76,9 +76,9 @@ public class ScrollingText extends RenderableElement {
     }
 
     @Override
-    //? if > 1.21.11 {
+    //? if >= 26.3
     public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-    //? } else
+    //? else
     //public void render(GuiGraphics graphics, int mouseX, int mouseY) {
         int fontX = (int) getMovingX(x / 2);
         int fontY = (int) y / 2;
@@ -86,7 +86,7 @@ public class ScrollingText extends RenderableElement {
         int scissorX = (int) x / 2;
 
         var pose = graphics.pose();
-        //? if > 1.21.1 {
+        //? if >= 1.21.11 {
         pose.pushMatrix();
         pose.scale(2, 2);
         //? } else {
@@ -94,7 +94,7 @@ public class ScrollingText extends RenderableElement {
         pose.scale(2f, 2f, 2f);
         *///? }
 
-        //? if > 1.21.1 {
+        //? if >= 1.21.11 {
         graphics.enableScissor(
         //? } else {
         /*legacyScissor(graphics,
@@ -108,12 +108,12 @@ public class ScrollingText extends RenderableElement {
         // DEBUG: Uncomment this line to see the scissor area
         // graphics.fill(0, 0, Minecraft.getInstance().getWindow().getWidth(), Minecraft.getInstance().getWindow().getHeight(), 0x8F00FF00);
 
-        //? if > 1.21.11 {
+        //? if >= 26.3
         graphics.text(Minecraft.getInstance().font, component, fontX, fontY, Color.WHITE.getRGB());
-         //? } else
+        //? else
         //graphics.drawString(Minecraft.getInstance().font, component, fontX, fontY, Color.WHITE.getRGB());
         graphics.disableScissor();
-        //? if > 1.21.1 {
+        //? if >= 1.21.11 {
         pose.popMatrix();
          //? } else {
         /*pose.popPose();
@@ -160,7 +160,7 @@ public class ScrollingText extends RenderableElement {
         RIGHT
     }
 
-    //? if <= 1.21.1 {
+    //? if < 1.21.11 {
     /*// Math stuff.
     private static void legacyScissor(GuiGraphics graphics, int minX, int minY, int maxX, int maxY) {
         double mcScale = Minecraft.getInstance().getWindow().getGuiScale();

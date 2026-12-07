@@ -1,6 +1,6 @@
 package sh.kaban.craftgr.util;
 
-//? if <= 1.21.1 {
+//? if < 1.21.11 {
 /*import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 *///? }
@@ -10,7 +10,7 @@ public class RenderUtil {
 
     private static final float UI_BASE_SCALE = 1.0f;
 
-    //? if <= 1.21.1 {
+    //? if < 1.21.11 {
     /*public static void setZLevelPre(PoseStack poseStack, int zLevel) {
         RenderSystem.disableDepthTest();
         poseStack.pushPose();

@@ -35,9 +35,9 @@ public enum ActionBarMessage {
 
         Component message = Component.empty().append(icon).append(SPACE).append(body);
 
-        //? if > 1.21.11 {
+        //? if >= 26.3
         Minecraft.getInstance().player.sendOverlayMessage(message);
-        //? } else
+        //? else
         //Minecraft.getInstance().player.displayClientMessage(message, true);
     }
 }

@@ -47,11 +47,9 @@ dependencies {
 
 sourceSets {
     main {
-        val javaTemplateDirectories = java.srcDirs.map { it.parentFile.resolve("java-templates") }
-
         blossom {
             javaSources {
-                templates(javaTemplateDirectories)
+                templates(rootProject.file("common/src/main/java-templates"))
                 property("mod_name", commonMod.name)
                 property("mod_id", commonMod.id)
             }

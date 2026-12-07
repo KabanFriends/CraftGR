@@ -29,7 +29,7 @@
         "craftgr-common.mixins.json"
     ],
     "depends": {
-        "minecraft": ">=${minecraftVersion}",
+        "minecraft": ">=${minecraftVersionFabric}",
         "fabricloader": ">=${fabricLoaderVersion}",
         "fabric-api": ">=${fabricApiVersion}"
     },

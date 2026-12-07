@@ -8,7 +8,7 @@ public final class IdentifierUtil {
     private IdentifierUtil() {
     }
 
-    //? if > 1.21.1 {
+    //? if >= 1.21.11 {
     public static net.minecraft.resources.Identifier thisMod(String path) {
         return net.minecraft.resources.Identifier.fromNamespaceAndPath(ModConstants.MOD_ID, path);
     }

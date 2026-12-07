@@ -91,13 +91,13 @@ jobs:
           modrinth_token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge_token: ${{ secrets.CURSEFORGE_TOKEN }}
 
-      - name: Publish Fabric 26.2
+      - name: Publish Fabric 26.3
         if: ${{ inputs.publish_fabric }}
         uses: ./.github/actions/publish-artifact
         with:
           platform: fabric
           platform_name: Fabric
-          minecraft_version: "26.2"
+          minecraft_version: "26.3"
           loaders: |
             fabric
             quilt
@@ -109,13 +109,13 @@ jobs:
           modrinth_token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge_token: ${{ secrets.CURSEFORGE_TOKEN }}
 
-      - name: Publish Fabric 26.3
+      - name: Publish Fabric 26.4
         if: ${{ inputs.publish_fabric }}
         uses: ./.github/actions/publish-artifact
         with:
           platform: fabric
           platform_name: Fabric
-          minecraft_version: "26.3"
+          minecraft_version: "26.4"
           loaders: |
             fabric
             quilt
@@ -159,13 +159,13 @@ jobs:
           modrinth_token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge_token: ${{ secrets.CURSEFORGE_TOKEN }}
 
-      - name: Publish NeoForge 26.2
+      - name: Publish NeoForge 26.3
         if: ${{ inputs.publish_neoforge }}
         uses: ./.github/actions/publish-artifact
         with:
           platform: neoforge
           platform_name: NeoForge
-          minecraft_version: "26.2"
+          minecraft_version: "26.3"
           loaders: neoforge
           mod_version: ${{ steps.release_by_tag.outputs.name || steps.latest_release.outputs.name }}
           changelog: ${{ steps.release_by_tag.outputs.body || steps.latest_release.outputs.body }}
@@ -175,13 +175,13 @@ jobs:
           modrinth_token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge_token: ${{ secrets.CURSEFORGE_TOKEN }}
 
-      - name: Publish NeoForge 26.3
+      - name: Publish NeoForge 26.4
         if: ${{ inputs.publish_neoforge }}
         uses: ./.github/actions/publish-artifact
         with:
           platform: neoforge
           platform_name: NeoForge
-          minecraft_version: "26.3"
+          minecraft_version: "26.4"
           loaders: neoforge
           mod_version: ${{ steps.release_by_tag.outputs.name || steps.latest_release.outputs.name }}
           changelog: ${{ steps.release_by_tag.outputs.body || steps.latest_release.outputs.body }}

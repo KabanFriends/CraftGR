@@ -12,7 +12,7 @@ import dev.isxander.yacl3.impl.controller.AbstractControllerBuilderImpl;
 import sh.kaban.craftgr.CraftGR;
 import sh.kaban.craftgr.audio.Radio;
 import net.minecraft.ChatFormatting;
-//? if > 1.21.1 {
+//? if >= 1.21.11 {
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 //? }
@@ -84,7 +84,7 @@ public class RadioStateController implements Controller<Boolean> {
         }
 
         @Override
-        //? if > 1.21.1 {
+        //? if >= 1.21.11 {
         public boolean keyPressed(KeyEvent event) {
             return _keyPressed(event.key());
         }
@@ -108,7 +108,7 @@ public class RadioStateController implements Controller<Boolean> {
         }
 
         @Override
-        //? if > 1.21.1 {
+        //? if >= 1.21.11 {
         public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
             return _mouseClicked(event.x(), event.y());
         }

@@ -33,9 +33,9 @@ public class MixinSoundOptionsScreen extends MixinOptionsSubScreen {
             // (add the last option with the container as the second)
             OptionInstance<?> last = options[options.length - 1];
             list.addSmall(Arrays.copyOf(options, options.length - 1));
-            //? if > 1.21.1 {
+            //? if >= 1.21.11
             list.addSmall(last.createButton(this.options), last, widget);
-            //? } else
+            //? else
             //list.addSmall(last.createButton(this.options), widget);
         }
     }

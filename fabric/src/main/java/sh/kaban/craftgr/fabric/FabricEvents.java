@@ -4,9 +4,9 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-//? if > 1.21.1 {
+//? if >= 1.21.11
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-//? } else
+//? else
 //import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
@@ -25,27 +25,34 @@ public class FabricEvents {
 
         ClientTickEvents.START_CLIENT_TICK.register(client -> CraftGR.getInstance().clientEvents().onClientTick());
 
-        //? if > 1.21.1 {
-        HudElementRegistry.addFirst(IdentifierUtil.thisMod("overlay"), (graphics, delta) -> {
-        //? } else
+        //? if >= 26.4
+        HudElementRegistry.addFirst(IdentifierUtil.thisMod("overlay"), graphics -> {
+        //? else if >= 1.21.11
+        //HudElementRegistry.addFirst(IdentifierUtil.thisMod("overlay"), (graphics, delta) -> {
+        //? else
         //HudRenderCallback.EVENT.register((graphics, delta) -> {
             MouseHandler mouseHandler = Minecraft.getInstance().mouseHandler;
             Window window = Minecraft.getInstance().getWindow();
 
-            //? if > 1.21.11 {
+            //? if >= 26.3
             Screen screen = Minecraft.getInstance().gui.screen();
-            //? } else
+            //? else
             //Screen screen = Minecraft.getInstance().screen;
 
             if (screen == null) {
-                int mouseX = (int) (mouseHandler.xpos() * (double) window.getGuiScaledWidth() / (double) window.getScreenWidth());
+                //? if >= 1.21.11 {
+                int mouseX = (int) mouseHandler.getScaledXPos(window);
+                int mouseY = (int) mouseHandler.getScaledYPos(window);
+                //? } else {
+                /*int mouseX = (int) (mouseHandler.xpos() * (double) window.getGuiScaledWidth() / (double) window.getScreenWidth());
                 int mouseY = (int) (mouseHandler.ypos() * (double) window.getGuiScaledHeight() / (double) window.getScreenHeight());
+                *///? }
                 CraftGR.getInstance().clientEvents().onGameRender(graphics, mouseX, mouseY);
             }
         });
 
         ScreenEvents.BEFORE_INIT.register((client, initScreen, scaledWidth, scaledHeight) -> {
-            //? if > 1.21.1 {
+            //? if >= 1.21.11 {
             ScreenMouseEvents.allowMouseClick(initScreen).register((screen, event) -> {
                 if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) {
                     return true;
@@ -60,9 +67,11 @@ public class FabricEvents {
                 return CraftGR.getInstance().clientEvents().onMouseClick((int) mouseX, (int) mouseY);
             });
             *///? }
-            //? if > 1.21.11 {
-            ScreenEvents.afterExtract(initScreen).register((screen, graphics, mouseX, mouseY, tickDelta) -> CraftGR.getInstance().clientEvents().onGameRender(graphics, mouseX, mouseY));
-            //? } else
+            //? if >= 26.4
+            ScreenEvents.afterExtract(initScreen).register((screen, graphics) -> CraftGR.getInstance().clientEvents().onGameRender(graphics, graphics.mouseX(), graphics.mouseY()));
+            //? else if >= 26.3
+            //ScreenEvents.afterExtract(initScreen).register((screen, graphics, mouseX, mouseY, tickDelta) -> CraftGR.getInstance().clientEvents().onGameRender(graphics, mouseX, mouseY));
+            //? else
             //ScreenEvents.afterRender(initScreen).register((screen, graphics, mouseX, mouseY, tickDelta) -> CraftGR.getInstance().clientEvents().onGameRender(graphics, mouseX, mouseY));
         });
     }

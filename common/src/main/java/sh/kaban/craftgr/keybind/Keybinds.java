@@ -13,14 +13,14 @@ public class Keybinds {
             new Keybind(
                     new KeyMapping(
                             "key.craftgr.toggle",
-                            //? if > 26.2 {
+                            //? if >= 26.3
                             InputConstants.Type.KEYBOARD,
-                            //? } else
+                            //? else
                             //InputConstants.Type.KEYSYM,
                             InputConstants.KEY_M,
-                            //? if > 1.21.1 {
+                            //? if >= 1.21.11
                             KeyMapping.Category.register(IdentifierUtil.thisMod("craftgr"))
-                            //? } else
+                            //? else
                             //"key.category.craftgr.craftgr"
                     ),
                     () -> CraftGR.getInstance().getRadio().toggle()
@@ -42,9 +42,9 @@ public class Keybinds {
     }
 
     public void tick() {
-        //? if > 1.21.11 {
+        //? if >= 26.3
         Screen screen = Minecraft.getInstance().gui.screen();
-        //? } else
+        //? else
         //Screen screen = Minecraft.getInstance().screen;
 
         if (screen == null) {

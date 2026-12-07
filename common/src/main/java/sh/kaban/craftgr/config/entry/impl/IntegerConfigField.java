@@ -11,7 +11,6 @@ import sh.kaban.craftgr.config.ModConfig;
 import sh.kaban.craftgr.config.entry.ConfigField;
 import sh.kaban.craftgr.config.entry.OptionProvider;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import java.util.function.Function;
 
@@ -30,7 +29,7 @@ public class IntegerConfigField extends ConfigField<Integer> {
     public Integer deserialize(JsonPrimitive jsonValue) {
         int value = jsonValue.getAsInt();
         if (hasRange) {
-            return Mth.clamp(value, minValue, maxValue);
+            return Math.clamp(value, minValue, maxValue);
         }
         return value;
     }

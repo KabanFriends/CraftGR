@@ -3,9 +3,9 @@ package sh.kaban.craftgr.event;
 import sh.kaban.craftgr.CraftGR;
 import sh.kaban.craftgr.config.ModConfig;
 import sh.kaban.craftgr.song.SongProviderType;
-//? if > 1.21.11 {
+//? if >= 26.3
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-//? } else
+//? else
 //import net.minecraft.client.gui.GuiGraphics;
 
 public class ClientEvents {
@@ -29,9 +29,9 @@ public class ClientEvents {
         craftGR.getKeybinds().tick();
     }
 
-    //? if > 1.21.11 {
+    //? if >= 26.3
     public void onGameRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-    //? } else
+    //? else
     //public void onGameRender(GuiGraphics graphics, int mouseX, int mouseY) {
         if (!craftGR.getSongInfoOverlay().shouldRender()) {
             return;

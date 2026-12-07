@@ -1,7 +1,7 @@
 package sh.kaban.craftgr.rendering.overlay;
 
 import com.mojang.blaze3d.platform.NativeImage;
-//? if > 1.21.1
+//? if >= 1.21.11
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import dev.isxander.yacl3.gui.YACLScreen;
 import sh.kaban.craftgr.CraftGR;
@@ -13,20 +13,26 @@ import sh.kaban.craftgr.song.Song;
 import sh.kaban.craftgr.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-//? if > 1.21.11 {
+//? if >= 26.3
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-//? } else
+//? else
 //import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
-//? if > 1.21.1
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+//? if >= 26.4
+import net.minecraft.client.gui.GuiPipeline;
+//? else if >= 1.21.11
+//import net.minecraft.client.renderer.RenderPipelines;
+//? if >= 26.4 {
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
+//? } else
+//import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-//? if > 1.21.1
+//? if >= 1.21.11
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import org.apache.commons.lang3.math.NumberUtils;
@@ -77,7 +83,7 @@ public class SongInfoOverlay extends Overlay {
     private static final int ALBUM_ART_FETCH_TRIES = 3;
     private static final int ALBUM_ART_FETCH_DELAY_SECONDS = 4;
 
-    //? if > 1.21.1 {
+    //? if >= 1.21.11 {
     private static final Identifier HIGHLIGHTED_BORDER_SPRITE = IdentifierUtil.thisMod("highlighted_border");
 
     private static final Identifier ALBUM_ART_PLACEHOLDER_LOCATION = IdentifierUtil.thisMod("textures/album_placeholder.png");
@@ -98,6 +104,9 @@ public class SongInfoOverlay extends Overlay {
     private boolean expanded;
     private boolean muted;
 
+    //? if >= 26.4
+    private TextureResources albumArtResources;
+
     public SongInfoOverlay(CraftGR craftGR) {
         super();
 
@@ -110,9 +119,9 @@ public class SongInfoOverlay extends Overlay {
     }
 
     @Override
-    //? if > 1.21.11 {
+    //? if >= 26.3
     public void render(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-    //? } else
+    //? else
     //public void render(GuiGraphics graphics, int mouseX, int mouseY) {
         Font font = Minecraft.getInstance().font;
 
@@ -144,11 +153,11 @@ public class SongInfoOverlay extends Overlay {
         // Rendering
         var pose = graphics.pose();
 
-        //? if <= 1.21.1
+        //? if < 1.21.11
         //RenderUtil.setZLevelPre(pose, 400);
 
         float renderScale = RenderUtil.getUIScale(scale);
-        //? if > 1.21.1 {
+        //? if >= 1.21.11 {
         pose.pushMatrix();
         pose.scale(renderScale, renderScale);
         //? } else {
@@ -176,21 +185,26 @@ public class SongInfoOverlay extends Overlay {
         }
 
         if (!ModConfig.<Boolean>get("hideAlbumArt")) {
-            //? if > 1.21.1 {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, shouldRenderAlbumArt() ? ALBUM_ART_LOCATION : ALBUM_ART_PLACEHOLDER_LOCATION, x + ART_LEFT_PADDING, y + ART_TOP_PADDING, 0f, 0f, ART_SIZE, ART_SIZE, ART_SIZE, ART_SIZE);
-            //? } else
+            //? if >= 26.4
+            graphics.blit(GuiPipeline.TEXTURED, shouldRenderAlbumArt() ? ALBUM_ART_LOCATION : ALBUM_ART_PLACEHOLDER_LOCATION, x + ART_LEFT_PADDING, y + ART_TOP_PADDING, 0f, 0f, ART_SIZE, ART_SIZE, ART_SIZE, ART_SIZE);
+            //? else if >= 1.21.11
+            //graphics.blit(RenderPipelines.GUI_TEXTURED, shouldRenderAlbumArt() ? ALBUM_ART_LOCATION : ALBUM_ART_PLACEHOLDER_LOCATION, x + ART_LEFT_PADDING, y + ART_TOP_PADDING, 0f, 0f, ART_SIZE, ART_SIZE, ART_SIZE, ART_SIZE);
+            //? else
             //graphics.blit(shouldRenderAlbumArt() ? ALBUM_ART_LOCATION : ALBUM_ART_PLACEHOLDER_LOCATION, x + ART_LEFT_PADDING, y + ART_TOP_PADDING, 0f, 0f, ART_SIZE, ART_SIZE, ART_SIZE, ART_SIZE);
         }
 
         if (isClickable() && isHovered(mouseX, mouseY)) {
-            //? if > 1.21.1 {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HIGHLIGHTED_BORDER_SPRITE, x - 2, y - 2, width + 4, height + 4);
-            graphics.requestCursor(CursorTypes.POINTING_HAND);
-            //? } else
+            //? if >= 26.4
+            graphics.blitSprite(GuiPipeline.TEXTURED, HIGHLIGHTED_BORDER_SPRITE, x - 2, y - 2, width + 4, height + 4);
+            //? else if >= 1.21.11
+            //graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HIGHLIGHTED_BORDER_SPRITE, x - 2, y - 2, width + 4, height + 4);
+            //? else
             //graphics.blitSprite(HIGHLIGHTED_BORDER_SPRITE, x - 2, y - 2, width + 4, height + 4);
+            //? if >= 1.21.11
+            graphics.requestCursor(CursorTypes.POINTING_HAND);
         }
 
-        //? if > 1.21.1 {
+        //? if >= 1.21.11 {
         pose.pushMatrix();
         pose.scale(2, 2);
         //? } else {
@@ -221,9 +235,9 @@ public class SongInfoOverlay extends Overlay {
                             }
                         }
 
-                        //? if > 1.21.11 {
+                        //? if >= 26.3
                         graphics.text(Minecraft.getInstance().font, str, (x + ART_LEFT_PADDING + ART_INFO_SPACE_WIDTH + albumArtWidth) / 2, (y + INFO_TOP_PADDING + (i > 0 ? YEAR_ARTIST_SPACE_HEIGHT : 0) + INFO_LINE_HEIGHT * (i + 1)) / 2, Color.LIGHT_GRAY.getRGB());
-                        //? } else
+                        //? else
                         //graphics.drawString(Minecraft.getInstance().font, str, (x + ART_LEFT_PADDING + ART_INFO_SPACE_WIDTH + albumArtWidth) / 2, (y + INFO_TOP_PADDING + (i > 0 ? YEAR_ARTIST_SPACE_HEIGHT : 0) + INFO_LINE_HEIGHT * (i + 1)) / 2, Color.LIGHT_GRAY.getRGB());
                     }
                 }
@@ -235,9 +249,9 @@ public class SongInfoOverlay extends Overlay {
                     muted = true;
                     updateScrollWidth();
                 }
-                //? if > 1.21.11 {
+                //? if >= 26.3
                 graphics.text(Minecraft.getInstance().font, ComponentUtil.AUDIO_MUTED_ICON, (x + (int) width - MUTED_ICON_RIGHT_PADDING - MUTED_ICON_SIZE) / 2, (y + MUTED_ICON_TOP_PADDING) / 2, 0xFFFFFFFF);
-                //? } else
+                //? else
                 //graphics.drawString(Minecraft.getInstance().font, ComponentUtil.AUDIO_MUTED_ICON, (x + (int) width - MUTED_ICON_RIGHT_PADDING - MUTED_ICON_SIZE) / 2, (y + MUTED_ICON_TOP_PADDING) / 2, 0xFFFFFFFF);
             } else if (muted) {
                 muted = false;
@@ -245,9 +259,9 @@ public class SongInfoOverlay extends Overlay {
             }
         }
 
-        //? if > 1.21.1 {
+        //? if >= 1.21.11
         pose.popMatrix();
-        //? } else
+        //? else
         //pose.popPose();
 
         if (song != null && !song.metadata().intermission()) {
@@ -257,15 +271,15 @@ public class SongInfoOverlay extends Overlay {
                 graphics.fill((int) (x + (float) song.getLocalPlayedTime() / durationMillis * width), y + ART_TOP_PADDING + ART_SIZE + ART_BOTTOM_PADDING, x + width, y + height, 0x40000000);
             }
 
-            //? if > 1.21.11 {
+            //? if >= 26.3
             graphics.text(Minecraft.getInstance().font, formatTime(song.getLocalPlayedTime() / 1000L), x + ART_LEFT_PADDING, y + ART_TOP_PADDING + ART_SIZE + ART_TIMER_SPACE_HEIGHT, 0xFFFFFFFF);
-            //? } else
+            //? else
             //graphics.drawString(Minecraft.getInstance().font, formatTime(song.getLocalPlayedTime() / 1000L), x + ART_LEFT_PADDING, y + ART_TOP_PADDING + ART_SIZE + ART_TIMER_SPACE_HEIGHT, 0xFFFFFFFF);
 
             int timerWidth = font.width(formatTime(song.metadata().duration()));
-            //? if > 1.21.11 {
+            //? if >= 26.3
             graphics.text(Minecraft.getInstance().font, formatTime(song.metadata().duration()), x + (int) width - timerWidth - TIMER_RIGHT_PADDING, y + ART_TOP_PADDING + ART_SIZE + ART_TIMER_SPACE_HEIGHT, 0xFFFFFFFF);
-            //? } else
+            //? else
             //graphics.drawString(Minecraft.getInstance().font, formatTime(song.metadata().duration()), x + (int) width - timerWidth - TIMER_RIGHT_PADDING, y + ART_TOP_PADDING + ART_SIZE + ART_TIMER_SPACE_HEIGHT, 0xFFFFFFFF);
         } else if (showVisualizer) {
             graphics.fill(x, y + ART_SIZE + ART_TOP_PADDING + ART_BOTTOM_PADDING, x + width, y + height, 0x40000000);
@@ -275,12 +289,12 @@ public class SongInfoOverlay extends Overlay {
         songTitleText.setY(y + INFO_TOP_PADDING);
         songTitleText.render(graphics, mouseX, mouseY);
 
-        //? if > 1.21.1 {
+        //? if >= 1.21.11
         pose.popMatrix();
-        //? } else
+        //? else
         //pose.popPose();
 
-        //? if <= 1.21.1
+        //? if < 1.21.11
         //RenderUtil.setZLevelPost(pose);
     }
 
@@ -291,14 +305,17 @@ public class SongInfoOverlay extends Overlay {
         Song song = craftGR.getSongProvider().getCurrentSong();
         if (song != null && ModConfig.<Boolean>get("openAlbum")) {
             if (isHovered(mouseX, mouseY)) {
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                //? if >= 26.4
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
+                //? else
+                //Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
 
                 String link = "https://gensokyoradio.net/music/album/" + song.metadata().albumId();
 
                 ConfirmLinkScreen.confirmLinkNow(
-                        //? if > 1.21.11 {
+                        //? if >= 26.3
                         Minecraft.getInstance().gui.screen(),
-                        //? } else
+                        //? else
                         //Minecraft.getInstance().screen,
                         URI.create(link)
                 );
@@ -332,17 +349,17 @@ public class SongInfoOverlay extends Overlay {
 
     public boolean shouldRender() {
         if (!isActive()) return false;
-        //? if > 1.21.11 {
+        //? if >= 26.3
         if (Minecraft.getInstance().gui.hud.isHidden()) return false;
-        //? } else
+        //? else
         //if (Minecraft.getInstance().options.hideGui) return false;
         if (Minecraft.getInstance().getDebugOverlay().showDebugScreen()) return false;
 
         OverlayVisibility visibility = ModConfig.get("overlayVisibility");
 
-        //? if > 1.21.11 {
+        //? if >= 26.3
         Screen screen = Minecraft.getInstance().gui.screen();
-        //? } else
+        //? else
         //Screen screen = Minecraft.getInstance().screen;
 
         if (screen == null) {
@@ -433,7 +450,7 @@ public class SongInfoOverlay extends Overlay {
         }
 
         TextureManager textureManager = Minecraft.getInstance().getTextureManager();
-        Minecraft.getInstance().executeBlocking(() -> textureManager.release(ALBUM_ART_LOCATION));
+        Minecraft.getInstance().executeBlocking(() -> releaseAlbumArt(textureManager));
         albumArtLoaded = false;
 
         try {
@@ -444,12 +461,15 @@ public class SongInfoOverlay extends Overlay {
                         try {
                             NativeImage image = NativeImage.read(resizeImage(response.body()));
                             Minecraft.getInstance().executeBlocking(() -> {
-                                //? if > 1.21.1 {
-                                DynamicTexture texture = new DynamicTexture(null, image);
-                                //? } else
-                                //DynamicTexture texture = new DynamicTexture(image);
-
-                                textureManager.register(ALBUM_ART_LOCATION, texture);
+                                //? if >= 26.4 {
+                                try (image) {
+                                    albumArtResources = TextureResources.from2dImage(ALBUM_ART_LOCATION::toString, image);
+                                }
+                                textureManager.registerProvider(ALBUM_ART_LOCATION, new ExternalTextureProvider(albumArtResources));
+                                //? } else if >= 1.21.11 {
+                                /*textureManager.register(ALBUM_ART_LOCATION, new DynamicTexture(null, image));
+                                *///? } else
+                                //textureManager.register(ALBUM_ART_LOCATION, new DynamicTexture(image));
                                 albumArtLoaded = true;
                             });
                         } catch (IOException e) {
@@ -459,12 +479,22 @@ public class SongInfoOverlay extends Overlay {
                     .join();
         } catch (Exception e) {
             LOGGER.error("Error while creating album art texture from {}{}", song.metadata().albumArt(), attempt < ALBUM_ART_FETCH_TRIES ? ", retrying" : "", e);
-            Minecraft.getInstance().executeBlocking(() -> textureManager.release(ALBUM_ART_LOCATION));
+            Minecraft.getInstance().executeBlocking(() -> releaseAlbumArt(textureManager));
 
             if (attempt < ALBUM_ART_FETCH_TRIES) {
                 scheduler.schedule(() -> downloadAlbumArtTexture(attempt + 1), ALBUM_ART_FETCH_DELAY_SECONDS, TimeUnit.SECONDS);
             }
         }
+    }
+
+    private void releaseAlbumArt(TextureManager textureManager) {
+        textureManager.release(ALBUM_ART_LOCATION);
+        //? if >= 26.4 {
+        if (albumArtResources != null) {
+            albumArtResources.close();
+            albumArtResources = null;
+        }
+        //? }
     }
 
     @SuppressWarnings("ConstantConditions")
@@ -476,9 +506,9 @@ public class SongInfoOverlay extends Overlay {
     }
 
     private boolean isHovered(int mouseX, int mouseY) {
-        //? if > 1.21.11 {
+        //? if >= 26.3
         Screen screen = Minecraft.getInstance().gui.screen();
-        //? } else
+        //? else
         //Screen screen = Minecraft.getInstance().screen;
 
         if (screen == null) return false;
@@ -504,9 +534,9 @@ public class SongInfoOverlay extends Overlay {
 
         if (!ModConfig.<Boolean>get("openAlbum")) return false;
 
-        //? if > 1.21.11 {
+        //? if >= 26.3
         Screen screen = Minecraft.getInstance().gui.screen();
-        //? } else
+        //? else
         //Screen screen = Minecraft.getInstance().screen;
 
         if (screen instanceof ConfirmLinkScreen) return false;
@@ -514,9 +544,9 @@ public class SongInfoOverlay extends Overlay {
         if (craftGR.getPlatformAdapter().isInModMenu()) return false;
         if (ModUtil.isConfigModAvailable() && screen instanceof YACLScreen) return false;
 
-        //? if > 1.21.1 {
+        //? if >= 1.21.11
         if (Minecraft.getInstance().hasShiftDown()) return false;
-        //? } else
+        //? else
         //if (Screen.hasShiftDown()) return false;
 
         Song song = craftGR.getSongProvider().getCurrentSong();

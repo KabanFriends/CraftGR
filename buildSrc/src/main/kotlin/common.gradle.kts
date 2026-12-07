@@ -23,6 +23,7 @@ repositories {
     maven("https://maven.parchmentmc.org")
     maven("https://repo.spongepowered.org/repository/maven-public")
     maven("https://maven.terraformersmc.com/")
+    maven("https://maven.isxander.dev/releases")
 }
 
 tasks {
@@ -44,6 +45,7 @@ tasks {
             "modIssues" to commonMod.issues,
 
             "minecraftVersion" to commonMod.minecraft,
+            "minecraftVersionFabric" to commonMod.minecraft.replace("rc-", "rc."),
 
             "fabricLoaderVersion" to commonMod.depOrNull("fabric-loader"),
             "fabricApiVersion" to commonMod.depOrNull("fabric-api"),
@@ -67,5 +69,5 @@ tasks {
 }
 
 tasks.named("processResources") {
-    dependsOn(":common:${commonMod.minecraft}:stonecutterGenerate")
+    dependsOn(":common:${stonecutterBuild.current.project}:stonecutterGenerate")
 }
